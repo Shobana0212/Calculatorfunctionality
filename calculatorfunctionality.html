@@ -1,0 +1,117 @@
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="Calculator.css">
+</head>
+
+<body>
+
+<div class="calculator-container">
+
+    <div id="display-screen">0</div>
+
+    <div class="buttons">
+
+        <div class="function-button" onclick="clearScreen()">C</div>
+        <div class="function-button">+/-</div>
+        <div class="function-button">%</div>
+        <div class="operator-button" onclick="setOperator('/')">/</div>
+
+        <div class="number-button" onclick="Numb('7')">7</div>
+        <div class="number-button" onclick="Numb('8')">8</div>
+        <div class="number-button" onclick="Numb('9')">9</div>
+        <div class="operator-button" onclick="setOperator('*')">×</div>
+
+        <div class="number-button" onclick="Numb('4')">4</div>
+        <div class="number-button" onclick="Numb('5')">5</div>
+        <div class="number-button" onclick="Numb('6')">6</div>
+        <div class="operator-button" onclick="setOperator('-')">-</div>
+
+        <div class="number-button" onclick="Numb('1')">1</div>
+        <div class="number-button" onclick="Numb('2')">2</div>
+        <div class="number-button" onclick="Numb('3')">3</div>
+        <div class="operator-button" onclick="setOperator('+')">+</div>
+
+        <div class="number-button zero-button" onclick="Numb('0')">0</div>
+        <div class="number-button" onclick="Numb('.')">.</div>
+        <div class="operator-button" onclick="calculate()">=</div>
+
+    </div>
+
+</div>
+
+<script>
+
+let firstNumber = "";
+let secondNumber = "";
+let operator = "";
+
+function Numb(num)
+{
+    let screen = document.getElementById("display-screen");
+
+    if(screen.innerText === "0")
+    {
+        screen.innerText = num;
+    }
+    else
+    {
+        screen.innerText += num;
+    }
+}
+
+function setOperator(op)
+{
+    firstNumber = document.getElementById("display-screen").innerText;
+    operator = op;
+    document.getElementById("display-screen").innerText = "";
+}
+
+function calculate()
+{
+    secondNumber = document.getElementById("display-screen").innerText;
+
+    let result = 0;
+
+    switch(operator)
+    {
+        case "+":
+            result = Number(firstNumber) + Number(secondNumber);
+            break;
+
+        case "-":
+            result = Number(firstNumber) - Number(secondNumber);
+            break;
+
+        case "*":
+            result = Number(firstNumber) * Number(secondNumber);
+            break;
+
+        case "/":
+            if(Number(secondNumber) === 0)
+            {
+                result = "Invalid!";
+            }
+            else
+            {
+                result = Number(firstNumber) / Number(secondNumber);
+            }
+            break;
+    }
+
+    document.getElementById("display-screen").innerText = result;
+}
+
+function clearScreen()
+{
+    document.getElementById("display-screen").innerText = "0";
+    firstNumber = "";
+    secondNumber = "";
+    operator = "";
+}
+
+</script>
+
+</body>
+</html>
